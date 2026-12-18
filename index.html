@@ -3,29 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حاسبة جرد الكلية العسكرية</title>
+    <title>نظام جرد الكلية العسكرية</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #1e1f22; color: #f2f3f5; margin: 0; padding: 20px; }
-        .container { max-width: 750px; margin: auto; background: #2b2d31; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+        .container { max-width: 800px; margin: auto; background: #2b2d31; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
         h1 { text-align: center; color: #5865f2; margin-bottom: 5px; font-size: 24px; }
         p.sub { text-align: center; color: #b5bac1; font-size: 14px; margin-bottom: 20px; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tab-btn { flex: 1; padding: 12px; background: #1e1f22; border: 1px solid #3f4147; color: #b5bac1; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px; transition: 0.2s; }
+        .tab-btn.active { background: #5865f2; color: white; border-color: #5865f2; }
         label { display: block; margin: 15px 0 8px; font-weight: bold; color: #dbdee1; }
-        textarea, input { width: 100%; background: #1e1f22; border: 1px solid #3f4147; color: #fff; border-radius: 8px; padding: 12px; box-sizing: border-box; font-size: 14px; font-family: inherit; }
+        textarea, input { width: 100%; background: #1e1f22; border: 1px solid #3f4147; color: #fff; border-radius: 8px; padding: 10px; box-sizing: border-box; font-size: 14px; font-family: inherit; }
         textarea:focus, input:focus { outline: none; border-color: #5865f2; }
         .row { display: flex; gap: 10px; }
         .row > div { flex: 1; }
-        button { width: 100%; background: #5865f2; color: white; border: none; padding: 14px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 15px; transition: 0.2s; }
-        button:hover { background: #4752c4; }
+        .officer-card { background: #1e1f22; border: 1px solid #3f4147; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 8px; align-items: center; }
+        .taamid-card { background: #1e1f22; border: 1px solid #3f4147; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; display: grid; grid-template-columns: 2fr 2fr 1fr auto; gap: 8px; align-items: center; }
+        .officer-card input, .taamid-card input { padding: 8px; text-align: center; }
+        .officer-card input.name-inp, .taamid-card input.name-inp { text-align: right; }
+        .del-btn { background: #da373c; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .add-btn { background: #3f4147; color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; width: 100%; margin-bottom: 15px; font-weight: bold; }
+        .add-btn:hover { background: #4e5058; }
+        button.main-btn { width: 100%; background: #5865f2; color: white; border: none; padding: 14px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.2s; }
+        button.main-btn:hover { background: #4752c4; }
+        button.auto-btn { background: #4e5058; margin-bottom: 10px; }
+        button.auto-btn:hover { background: #5c5e66; }
         button.copy-btn { background: #248046; margin-top: 10px; }
         button.copy-btn:hover { background: #1a6334; }
-        .note { font-size: 12px; color: #949ba4; margin-top: 5px; }
+        .hidden { display: none; }
+        .headers-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 40px; gap: 8px; font-size: 12px; color: #949ba4; margin-bottom: 5px; text-align: center; }
+        .headers-taamid { display: grid; grid-template-columns: 2fr 2fr 1fr 40px; gap: 8px; font-size: 12px; color: #949ba4; margin-bottom: 5px; text-align: center; }
+        .headers-grid span:first-child, .headers-taamid span:first-child { text-align: right; }
     </style>
 </head>
 <body>
 
 <div class="container">
     <h1>⚔️ نظام جرد الكلية العسكرية</h1>
-    <p class="sub">انسخ رسائل التعميد من الديسكورد والصقها هنا لحساب الجرد فوراً</p>
+    <p class="sub">اختر نوع الجرد لتوليد النموذج النهائي منسقاً وجاهزاً للنسخ</p>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('recruitment', this)">📋 جرد التوظيف والقبول</button>
+        <button class="tab-btn" onclick="switchTab('taamid', this)">🎖️ جرد التعميد</button>
+    </div>
 
     <div class="row">
         <div>
@@ -38,61 +58,130 @@
         </div>
     </div>
 
-    <label>قائمة المسؤولين (اسم أو كود كل شخص في سطر مستقل):</label>
-    <textarea id="officersList" rows="5">I-19 Khalid -7707
-I-25 tt7zm -1999
-I-85 ZYAD 4448
-I-0 AKAI -883</textarea>
-    <div class="note">* اكتب الاسم أو الرقم المميز لكل شخص في سطر جديد ليتم البحث عنه تلقائياً.</div>
+    <!-- قسم جرد التوظيف -->
+    <div id="recruitmentSection">
+        <label>بيانات مسؤولي التوظيف (تحفظ تلقائياً):</label>
+        <div class="headers-grid">
+            <span>يوزر الشخص (@)</span>
+            <span>التوظيف</span>
+            <span>القبول</span>
+            <span>الرفض</span>
+            <span></span>
+        </div>
+        <div id="officersContainer"></div>
+        <button class="add-btn" onclick="addOfficerRow('', 0, 0, 0)">+ إضافة مسؤول توظيف</button>
+        <button class="main-btn" onclick="generateRecruitment()">توليد رسالة جرد التوظيف</button>
+    </div>
 
-    <label>الصق رسائل التعميد المنسوخة من الديسكورد هنا:</label>
-    <textarea id="chatText" rows="7" placeholder="حدد الرسائل في روم التعميد بالديسكورد، انسخها (Ctrl+C)، ثم الصقها هنا (Ctrl+V)..."></textarea>
+    <!-- قسم جرد التعميد -->
+    <div id="taamidSection" class="hidden">
+        <label>بيانات مسؤولي التعميد (أدخل الأرقام يدوياً أو احسبها من النص بالأسفل):</label>
+        <div class="headers-taamid">
+            <span>يوزر الشخص (@)</span>
+            <span>كود البحث (اختياري)</span>
+            <span>عدد التعميد</span>
+            <span></span>
+        </div>
+        <div id="taamidContainer"></div>
+        <button class="add-btn" onclick="addTaamidRow('', '', 0)">+ إضافة مسؤول تعميد</button>
 
-    <button onclick="calculateInventory()">احسب الجرد الآن</button>
+        <label>حساب تلقائي من رسائل الديسكورد (اختياري):</label>
+        <textarea id="chatText" rows="4" placeholder="إذا نسخت رسائل التعميد من الديسكورد الصقها هنا واضغط الزر الرمادي لتعبئة الأرقام تلقائياً..."></textarea>
+        <button class="main-btn auto-btn" onclick="autoCountTaamid()">⚡ تعبئة الأرقام تلقائياً من النص المنسوخ</button>
 
-    <label>رسالة الجرد النهائية (جاهزة للنسخ):</label>
-    <textarea id="resultBox" rows="9" readonly></textarea>
+        <button class="main-btn" onclick="generateTaamid()">توليد رسالة جرد التعميد</button>
+    </div>
+
+    <label>رسالة الجرد النهائية (جاهزة للنسخ والنشر):</label>
+    <textarea id="resultBox" rows="13" readonly></textarea>
     <button class="copy-btn" onclick="copyResult()">نسخ رسالة الجرد</button>
 </div>
 
 <script>
-    function calculateInventory() {
-        const text = document.getElementById('chatText').value;
-        const officersRaw = document.getElementById('officersList').value.split('\n');
+    const defaultRecruitment = [
+        { user: '@l.6ll', emp: 2, acc: 0, rej: 0 },
+        { user: '@s8817', emp: 1, acc: 0, rej: 0 },
+        { user: '@txaxr7', emp: 2, acc: 0, rej: 0 },
+        { user: '@alooy14', emp: 16, acc: 0, rej: 0 },
+        { user: '@minq.', emp: 2, acc: 0, rej: 0 },
+        { user: '@ali20mohammed20', emp: 0, acc: 1, rej: 0 },
+        { user: '@swat.7k', emp: 1, acc: 0, rej: 0 },
+        { user: '@.z_.zy', emp: 2, acc: 0, rej: 0 },
+        { user: '@khalid77_', emp: 3, acc: 0, rej: 0 }
+    ];
+
+    const defaultTaamid = [
+        { user: '@khalid77_', code: '7707', count: 7 },
+        { user: '@tt7zm', code: '1999', count: 3 },
+        { user: '@miracle1d', code: 'miracle1d', count: 6 },
+        { user: '@mrhpaq', code: 'mrhpaq', count: 3 },
+        { user: '@k.ii6', code: 'k.ii6', count: 1 },
+        { user: '@m7md4884', code: 'm7md4884', count: 3 },
+        { user: '@minq.', code: 'minq.', count: 4 },
+        { user: '@0lgx', code: '0lgx', count: 1 }
+    ];
+
+    function init() {
+        const savedRec = localStorage.getItem('swat_recruitment_officers');
+        const recList = savedRec ? JSON.parse(savedRec) : defaultRecruitment;
+        recList.forEach(o => addOfficerRow(o.user, o.emp, o.acc, o.rej));
+
+        const savedTaa = localStorage.getItem('swat_taamid_officers');
+        const taaList = savedTaa ? JSON.parse(savedTaa) : defaultTaamid;
+        taaList.forEach(t => addTaamidRow(t.user, t.code, t.count));
+    }
+
+    function addOfficerRow(user, emp, acc, rej) {
+        const container = document.getElementById('officersContainer');
+        const div = document.createElement('div');
+        div.className = 'officer-card';
+        div.innerHTML = `
+            <input type="text" class="name-inp" placeholder="@username" value="${user}">
+            <input type="number" class="emp-inp" min="0" value="${emp}">
+            <input type="number" class="acc-inp" min="0" value="${acc}">
+            <input type="number" class="rej-inp" min="0" value="${rej}">
+            <button class="del-btn" onclick="this.parentElement.remove()">×</button>
+        `;
+        container.appendChild(div);
+    }
+
+    function addTaamidRow(user, code, count) {
+        const container = document.getElementById('taamidContainer');
+        const div = document.createElement('div');
+        div.className = 'taamid-card';
+        div.innerHTML = `
+            <input type="text" class="name-inp" placeholder="@username" value="${user}">
+            <input type="text" class="code-inp" placeholder="كود أو اسم البحث" value="${code}">
+            <input type="number" class="cnt-inp" min="0" value="${count}">
+            <button class="del-btn" onclick="this.parentElement.remove()">×</button>
+        `;
+        container.appendChild(div);
+    }
+
+    function switchTab(tab, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('recruitmentSection').classList.toggle('hidden', tab !== 'recruitment');
+        document.getElementById('taamidSection').classList.toggle('hidden', tab !== 'taamid');
+    }
+
+    function generateRecruitment() {
         const dateFrom = document.getElementById('dateFrom').value.trim();
         const dateTo = document.getElementById('dateTo').value.trim();
+        const cards = document.querySelectorAll('.officer-card');
+        
+        let totalEmp = 0;
+        let bodyText = "";
+        let toSave = [];
 
-        let total = 0;
-        let details = "";
+        cards.forEach(card => {
+            const user = card.querySelector('.name-inp').value.trim();
+            if (!user) return;
+            const emp = parseInt(card.querySelector('.emp-inp').value) || 0;
+            const acc = parseInt(card.querySelector('.acc-inp').value) || 0;
+            const rej = parseInt(card.querySelector('.rej-inp').value) || 0;
 
-        officersRaw.forEach(line => {
-            const name = line.trim();
-            if (!name) return;
+            totalEmp += emp;
+            toSave.push({ user, emp, acc, rej });
 
-            const idMatch = name.match(/\d{3,6}/);
-            const searchKey = idMatch ? idMatch[0] : name;
-
-            const regex = new RegExp(searchKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
-            const matches = text.match(regex);
-            const count = matches ? matches.length : 0;
-
-            total += count;
-            details += `منشن الشخص : @${name}\nعدد التعميد : ${count}\n───────────────\n`;
-        });
-
-        const finalReport = `بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ\n\nتم ولله الحمد الإنتهاء من جرد الكليه العسكريه لتاريخ ${dateFrom} الى ${dateTo} 2026 م .\n\n${details}المجموع الكلي للتعميدات : ${total}`;
-
-        document.getElementById('resultBox').value = finalReport;
-    }
-
-    function copyResult() {
-        const res = document.getElementById('resultBox');
-        if (!res.value) return;
-        res.select();
-        document.execCommand('copy');
-        alert('تم نسخ رسالة الجرد بنجاح! الصقها الآن في الديسكورد.');
-    }
-</script>
-
-</body>
-</html>
+            bodyText += `▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n**منشن الشخص:** ${user}\n**عدد التوظيف:** ${emp}\n**القبول:** ${acc}\n**الرفض:** ${rej}\n`;
