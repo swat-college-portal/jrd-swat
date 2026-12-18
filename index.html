@@ -2,28 +2,27 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نظام جرد الكلية العسكرية</title>
 <style>
-body{font-family:Tahoma,Arial,sans-serif;background:#1e1f22;color:#f2f3f5;margin:0;padding:15px}
+body{font-family:Tahoma,sans-serif;background:#1e1f22;color:#f2f3f5;margin:0;padding:15px}
 .box{max-width:850px;margin:auto;background:#2b2d31;padding:20px;border-radius:12px}
-h1{text-align:center;color:#5865f2;margin:0 0 10px}
-.st{text-align:center;font-size:12px;color:#3ba55c;margin-bottom:15px}
-.tabs{display:flex;gap:8px;margin-bottom:15px}
-.tab{flex:1;padding:12px;background:#1e1f22;border:1px solid #3f4147;color:#b5bac1;border-radius:8px;cursor:pointer;font-weight:bold}
+h1{text-align:center;color:#5865f2;margin:0 0 8px}
+.st{text-align:center;font-size:12px;color:#3ba55c;margin-bottom:12px}
+.tabs,.row{display:flex;gap:8px;margin-bottom:12px}.row div{flex:1}
+.tab{flex:1;padding:10px;background:#1e1f22;border:1px solid #3f4147;color:#b5bac1;border-radius:8px;cursor:pointer;font-weight:bold}
 .tab.active{background:#5865f2;color:#fff}
-label{display:block;margin:12px 0 6px;font-weight:bold}
+label{display:block;margin:10px 0 5px;font-weight:bold}
 textarea,input{width:100%;background:#1e1f22;border:1px solid #3f4147;color:#fff;border-radius:6px;padding:8px;box-sizing:border-box}
-.row{display:flex;gap:10px}.row div{flex:1}
-.g4{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 35px;gap:5px;margin-bottom:6px}
-.g3{display:grid;grid-template-columns:2fr 1.5fr 1fr 35px;gap:5px;margin-bottom:6px}
-.g6{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr 35px;gap:4px;margin-bottom:6px}
-.g4 input,.g3 input,.g6 input{text-align:center;padding:6px 2px}
+.g4{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 32px;gap:5px;margin-bottom:5px}
+.g3{display:grid;grid-template-columns:2fr 1.5fr 1fr 32px;gap:5px;margin-bottom:5px}
+.g6{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr 32px;gap:4px;margin-bottom:5px}
+.g4 input,.g3 input,.g6 input{text-align:center;padding:5px 2px}
 .ni{text-align:right!important;padding-right:6px!important}
 .dl{background:#da373c;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:bold}
-.btn{width:100%;background:#5865f2;color:#fff;border:none;padding:12px;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
-.bs{background:#3f4147;margin-top:4px}.br{background:#8a2b2e;margin-top:4px}.bg{background:#248046;margin-top:8px}
-.hide{display:none}.hdr{font-size:11px;color:#949ba4;text-align:center;margin-bottom:4px}
+.btn{width:100%;background:#5865f2;color:#fff;border:none;padding:11px;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:6px}
+.bs{background:#3f4147}.br{background:#8a2b2e}.bg{background:#248046}
+.hide{display:none}.hdr{font-size:11px;color:#949ba4;text-align:center}
 </style>
 </head>
 <body>
@@ -52,8 +51,7 @@ textarea,input{width:100%;background:#1e1f22;border:1px solid #3f4147;color:#fff
 <div class="g3 hdr"><span>الآيدي/اليوزر</span><span>كود البحث</span><span>التعميد</span><span></span></div>
 <div id="c-taa"></div>
 <div class="row"><button type="button" class="btn bs" id="at">+ إضافة شخص</button><button type="button" class="btn br" id="rt">تصفير</button></div>
-<label>حساب تلقائي من رسائل الديسكورد (اختياري):</label>
-<textarea id="chat" rows="3" placeholder="الصق رسائل الديسكورد هنا..."></textarea>
+<textarea id="chat" rows="2" placeholder="الصق رسائل الديسكورد هنا للحساب التلقائي..."></textarea>
 <button type="button" class="btn bs" id="au">⚡ حساب الأرقام من النص</button>
 <button type="button" class="btn" id="gt">توليد جرد التعميد</button>
 </div>
@@ -65,49 +63,40 @@ textarea,input{width:100%;background:#1e1f22;border:1px solid #3f4147;color:#fff
 <button type="button" class="btn" id="go">توليد الجرد الكلي</button>
 </div>
 <label>النتيجة النهائية:</label>
-<textarea id="out" rows="12" readonly></textarea>
+<textarea id="out" rows="11" readonly></textarea>
 <button type="button" class="btn bg" id="cp">نسخ رسالة الجرد</button>
 </div>
 <script>
-function g(i){return document.getElementById(i);}
-function fmt(u){u=u.trim();if(u.length>14&&!isNaN(u)){return String.fromCharCode(60)+'@'+u+String.fromCharCode(62);}return u;}
+const g=i=>document.getElementById(i),fmt=u=>{u=u.trim();return(u.length>14&&!isNaN(u))?String.fromCharCode(60)+'@'+u+String.fromCharCode(62):u;};
 function sv(){
-var r=new Array(),t=new Array(),o=new Array();
-document.querySelectorAll('#c-rec .g4').forEach(function(x){var i=x.querySelectorAll('input');r.push(new Array(i.item(0).value,i.item(1).value,i.item(2).value,i.item(3).value));});
-document.querySelectorAll('#c-taa .g3').forEach(function(x){var i=x.querySelectorAll('input');t.push(new Array(i.item(0).value,i.item(1).value,i.item(2).value));});
-document.querySelectorAll('#c-tot .g6').forEach(function(x){var i=x.querySelectorAll('input');o.push(new Array(i.item(0).value,i.item(1).value,i.item(2).value,i.item(3).value,i.item(4).value,i.item(5).value));});
-localStorage.setItem('swat_v11',JSON.stringify({d1:g('d1').value,d2:g('d2').value,dt:g('dt').value,r:r,t:t,o:o}));
+const r=new Array(),t=new Array(),o=new Array();
+document.querySelectorAll('#c-rec .g4').forEach(x=>{const i=x.querySelectorAll('input');r.push(new Array(i.item(0).value,i.item(1).value,i.item(2).value,i.item(3).value));});
+document.querySelectorAll('#c-taa .g3').forEach(x=>{const i=x.querySelectorAll('input');t.push(new Array(i.item(0).value,i.item(1).value,i.item(2).value));});
+document.querySelectorAll('#c-tot .g6').forEach(x=>{const i=x.querySelectorAll('input');o.push(new Array(i.item(0).value,i.item(1).value,i.item(2).value,i.item(3).value,i.item(4).value,i.item(5).value));});
+localStorage.setItem('swat_v12',JSON.stringify({d1:g('d1').value,d2:g('d2').value,dt:g('dt').value,r:r,t:t,o:o}));
 g('msg').textContent='💾 تم الحفظ تلقائياً...';clearTimeout(window.tm);
-window.tm=setTimeout(function(){g('msg').textContent='✅ جميع بياناتك محفوظة تلقائياً حتى لو أغلقت الموقع';},1000);
+window.tm=setTimeout(()=>{g('msg').textContent='✅ جميع بياناتك محفوظة تلقائياً حتى لو أغلقت الموقع';},900);
 }
-function mk(t,c,v){var i=document.createElement('input');i.type=t;i.className=c;i.value=v;i.oninput=sv;return i;}
-function dl(p){var b=document.createElement('button');b.type='button';b.className='del';b.textContent='×';b.onclick=function(){p.remove();sv();};return b;}
-function rr(u,e,a,r){var d=document.createElement('div');d.className='g4';d.append(mk('text','ni',u),mk('number','',e),mk('number','',a),mk('number','',r),dl(d));g('c-rec').appendChild(d);}
-function rt(u,c,n){var d=document.createElement('div');d.className='g3';d.append(mk('text','ni',u),mk('text','',c),mk('number','',n),dl(d));g('c-taa').appendChild(d);}
-function ro(u,ad,ta,em,ac,rj){var d=document.createElement('div');d.className='g6';d.append(mk('text','ni',u),mk('number','',ad),mk('number','',ta),mk('number','',em),mk('number','',ac),mk('number','',rj),dl(d));g('c-tot').appendChild(d);}
-var s=JSON.parse(localStorage.getItem('swat_v11'));
-if(s){
-g('d1').value=s.d1||'11-12';g('d2').value=s.d2||'18-12';g('dt').value=s.dt||'18 ديسمبر';
-if(s.r)s.r.forEach(function(x){rr(x.at(0),x.at(1),x.at(2),x.at(3));});
-if(s.t)s.t.forEach(function(x){rt(x.at(0),x.at(1),x.at(2));});
-if(s.o)s.o.forEach(function(x){ro(x.at(0),x.at(1),x.at(2),x.at(3),x.at(4),x.at(5));});
-}else{
-rr('@l.6ll',2,0,0);rr('@s8817',1,0,0);rr('@txaxr7',2,0,0);rr('@alooy14',16,0,0);rr('@minq.',2,0,0);rr('@ali20mohammed20',0,1,0);rr('@swat.7k',1,0,0);rr('@.z_.zy',2,0,0);rr('@khalid77_',3,0,0);
-rt('@khalid77_','7707',7);rt('@tt7zm','1999',3);rt('@miracle1d','miracle1d',6);rt('@mrhpaq','mrhpaq',3);rt('@k.ii6','k.ii6',1);rt('@m7md4884','m7md4884',3);rt('@minq.','minq.',4);rt('@0lgx','0lgx',1);
-ro('@khalid77_',0,7,3,0,0);ro('@tt7zm',0,3,0,0,0);ro('@alooy14',0,0,16,0,0);ro('@minq.',0,4,2,0,0);ro('@l.6ll',0,0,2,0,0);ro('@s8817',0,0,1,0,0);
-}
+const mk=(t,c,v)=>{const i=document.createElement('input');i.type=t;i.className=c;i.value=v;i.oninput=sv;return i;};
+const dl=p=>{const b=document.createElement('button');b.type='button';b.className='del';b.textContent='×';b.onclick=()=>{p.remove();sv();};return b;};
+function rr(u,e,a,r){const d=document.createElement('div');d.className='g4';d.append(mk('text','ni',u),mk('number','',e),mk('number','',a),mk('number','',r),dl(d));g('c-rec').appendChild(d);}
+function rt(u,c,n){const d=document.createElement('div');d.className='g3';d.append(mk('text','ni',u),mk('text','',c),mk('number','',n),dl(d));g('c-taa').appendChild(d);}
+function ro(u,ad,ta,em,ac,rj){const d=document.createElement('div');d.className='g6';d.append(mk('text','ni',u),mk('number','',ad),mk('number','',ta),mk('number','',em),mk('number','',ac),mk('number','',rj),dl(d));g('c-tot').appendChild(d);}
+const s=JSON.parse(localStorage.getItem('swat_v12'));
+if(s){g('d1').value=s.d1||'11-12';g('d2').value=s.d2||'18-12';g('dt').value=s.dt||'18 ديسمبر';if(s.r)s.r.forEach(x=>rr(...x));if(s.t)s.t.forEach(x=>rt(...x));if(s.o)s.o.forEach(x=>ro(...x));}
+else{rr('@l.6ll',2,0,0);rr('@s8817',1,0,0);rr('@txaxr7',2,0,0);rr('@alooy14',16,0,0);rr('@minq.',2,0,0);rr('@ali20mohammed20',0,1,0);rr('@swat.7k',1,0,0);rr('@.z_.zy',2,0,0);rr('@khalid77_',3,0,0);rt('@khalid77_','7707',7);rt('@tt7zm','1999',3);rt('@miracle1d','miracle1d',6);rt('@mrhpaq','mrhpaq',3);rt('@k.ii6','k.ii6',1);rt('@m7md4884','m7md4884',3);rt('@minq.','minq.',4);rt('@0lgx','0lgx',1);ro('@khalid77_',0,7,3,0,0);ro('@tt7zm',0,3,0,0,0);ro('@alooy14',0,0,16,0,0);ro('@minq.',0,4,2,0,0);ro('@l.6ll',0,0,2,0,0);ro('@s8817',0,0,1,0,0);}
 g('d1').oninput=sv;g('d2').oninput=sv;g('dt').oninput=sv;
-var sig="\n\n## صادر بواسطة:\n@⇝ ⚔️⭐️ رئاسة الكلية العسكرية \n@tt7zm \n@mrq7 \n@⇝ ⚔️⭐️ مشرف الكلية العسكرية \n@s8817";
-function hd(t){return "﷽\nالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ الله وَبَرَكَاتُهُ\n تـم ولله الحــمد الإنتـهاء مـن  جــــرد الكليه العسكريه "+t+"\n\n";}
-function tab(k){
-var ks=new Array('rec','taa','tot');
-ks.forEach(function(x){g('s-'+x).classList.toggle('hide',x!==k);g('b-'+x).classList.toggle('active',x===k);});
-g('dr').classList.toggle('hide',k==='tot');g('ds').classList.toggle('hide',k!=='tot');
-}
-g('b-rec').onclick=function(){tab('rec');};g('b-taa').onclick=function(){tab('taa');};g('b-tot').onclick=function(){tab('tot');};
-g('ar').onclick=function(){rr('',0,0,0);sv();};g('at').onclick=function(){rt('','',0);sv();};g('ao').onclick=function(){ro('',0,0,0,0,0);sv();};
-function rs(id){document.querySelectorAll('#'+id+' input').forEach(function(i){if(i.type==='number')i.value=0;});sv();}
-g('rr').onclick=function(){rs('c-rec');};g('rt').onclick=function(){rs('c-taa');};g('ro').onclick=function(){rs('c-tot');};
-g('gr').onclick=function(){sv();var tot=0,b="";document.querySelectorAll('#c-rec .g4').forEach(function(r){var i=r.querySelectorAll('input'),u=i.item(0).value.trim();if(!u)return;var e=+i.item(1).value||0,a=+i.item(2).value||0,rj=+i.item(3).value||0;tot+=e;b+="▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n**منشن الشخص:** "+fmt(u)+"\n**عدد التوظيف:** "+e+"\n**القبول:** "+a+"\n**الرفض:** "+rj+"\n";});g('out').value=hd(" لتــاريــخ  "+g('d1').value+" الى "+g('d2').value+"   2026 م   .")+b+"▬▬▬▬▬▬▬▬▬▬▬▬▬\n\nمـــجـــمــوع الـــتـــوظــيــف خــلال أسـبـوع : "+String.fromCharCode(91)+tot+String.fromCharCode(93)+sig;};
-g('au').onclick=function(){var txt=g('chat').value;if(!txt)return;document.querySelectorAll('#c-taa .g3').forEach(function(r){var i=r.querySelectorAll('input'),k=i.item(1).value.trim()||i.item(0).value.replace('@','').trim();if(k){var cnt=txt.toLowerCase().split(k.toLowerCase()).length-1;i.item(2).value=cnt>0?cnt:0;}});sv();};
-g('gt').onclick=function(){sv();var b="";document.querySelectorAll('#c-taa .g3').forEach(function(r){var i=r.querySelectorAll('input'),u=i.item(0).value.trim();if(!u)return;var n=+i.item(2).value||0;b+="▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n**منشن الشخص:** "+fmt(u)+"\n**عدد التعميد:** "+n+"\n\n";});g('out').value=hd(" لتــاريــخ  "+g('d1').value+" الى "+g('d2').value+"   2026 م   .")+b+"▬▬▬▬▬▬▬▬▬▬▬▬▬▬"+sig;};
+const sig="\n\n## صادر بواسطة:\n@⇝ ⚔️⭐️ رئاسة الكلية العسكرية \n@tt7zm \n@mrq7 \n@⇝ ⚔️⭐️ مشرف الكلية العسكرية \n@s8817",hd=t=>"﷽\nالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ الله وَبَرَكَاتُهُ\n تـم ولله الحــمد الإنتـهاء مـن  جــــرد الكليه العسكريه "+t+"\n\n";
+function tab(k){new Array('rec','taa','tot').forEach(x=>{g('s-'+x).classList.toggle('hide',x!==k);g('b-'+x).classList.toggle('active',x===k);});g('dr').classList.toggle('hide',k==='tot');g('ds').classList.toggle('hide',k!=='tot');}
+g('b-rec').onclick=()=>tab('rec');g('b-taa').onclick=()=>tab('taa');g('b-tot').onclick=()=>tab('tot');
+g('ar').onclick=()=>{rr('',0,0,0);sv();};g('at').onclick=()=>{rt('','',0);sv();};g('ao').onclick=()=>{ro('',0,0,0,0,0);sv();};
+const rs=id=>{document.querySelectorAll('#'+id+' input[type=number]').forEach(i=>i.value=0);sv();};
+g('rr').onclick=()=>rs('c-rec');g('rt').onclick=()=>rs('c-taa');g('ro').onclick=()=>rs('c-tot');
+g('gr').onclick=()=>{sv();let tot=0,b="";document.querySelectorAll('#c-rec .g4').forEach(r=>{const i=r.querySelectorAll('input'),u=i.item(0).value.trim();if(!u)return;const e=+i.item(1).value||0,a=+i.item(2).value||0,rj=+i.item(3).value||0;tot+=e;b+="▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n**منشن الشخص:** "+fmt(u)+"\n**عدد التوظيف:** "+e+"\n**القبول:** "+a+"\n**الرفض:** "+rj+"\n";});g('out').value=hd(" لتــاريــخ  "+g('d1').value+" الى "+g('d2').value+"   2026 م   .")+b+"▬▬▬▬▬▬▬▬▬▬▬▬▬\n\nمـــجـــمــوع الـــتـــوظــيــف خــلال أسـبـوع : "+String.fromCharCode(91)+tot+String.fromCharCode(93)+sig;};
+g('au').onclick=()=>{const txt=g('chat').value;if(!txt)return;document.querySelectorAll('#c-taa .g3').forEach(r=>{const i=r.querySelectorAll('input'),k=i.item(1).value.trim()||i.item(0).value.replace('@','').trim();if(k){const cnt=txt.toLowerCase().split(k.toLowerCase()).length-1;i.item(2).value=cnt>0?cnt:0;}});sv();};
+g('gt').onclick=()=>{sv();let b="";document.querySelectorAll('#c-taa .g3').forEach(r=>{const i=r.querySelectorAll('input'),u=i.item(0).value.trim();if(!u)return;const n=+i.item(2).value||0;b+="▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n**منشن الشخص:** "+fmt(u)+"\n**عدد التعميد:** "+n+"\n\n";});g('out').value=hd(" لتــاريــخ  "+g('d1').value+" الى "+g('d2').value+"   2026 م   .")+b+"▬▬▬▬▬▬▬▬▬▬▬▬▬▬"+sig;};
+g('go').onclick=()=>{sv();let b="";document.querySelectorAll('#c-tot .g6').forEach(r=>{const i=r.querySelectorAll('input'),u=i.item(0).value.trim();if(!u)return;const ad=+i.item(1).value||0,ta=+i.item(2).value||0,em=+i.item(3).value||0,ac=+i.item(4).value||0,rj=+i.item(5).value||0;b+="▂▂▂▂▂▂▂▂▂▂▂\n1-منشن الشخص: "+fmt(u)+"\n2-اعلانات التوظيف: "+ad+"\n3– عدد تعميد : "+ta+"\n4- عدد توظيف : "+em+"\n5-قبول: "+ac+"\n6-رفض: "+rj+"\n\n";});g('out').value=hd("الــيـوم فــي تــاريــخ "+g('dt').value+"  2026 م   .")+b+"▂▂▂▂▂▂▂▂▂▂▂\n\n**صادر بواسطة :**\n@⇝ ⚔️⭐️ رئاسة الكلية العسكرية \n@tt7zm \n@mrq7 \n@⇝ ⚔️⭐️ مشرف الكلية العسكرية \n@s8817";};
+g('cp').onclick=()=>{g('out').select();document.execCommand('copy');alert('تم النسخ بنجاح!');};
+</script>
+</body>
+</html>
