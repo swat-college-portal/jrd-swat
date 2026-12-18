@@ -125,7 +125,7 @@
 </div>
 
 <script>
-    const defaultRecruitment = [
+    const defaultRecruitment = new Array(
         { user: '@l.6ll', emp: 2, acc: 0, rej: 0 },
         { user: '@s8817', emp: 1, acc: 0, rej: 0 },
         { user: '@txaxr7', emp: 2, acc: 0, rej: 0 },
@@ -135,9 +135,9 @@
         { user: '@swat.7k', emp: 1, acc: 0, rej: 0 },
         { user: '@.z_.zy', emp: 2, acc: 0, rej: 0 },
         { user: '@khalid77_', emp: 3, acc: 0, rej: 0 }
-    ];
+    );
 
-    const defaultTaamid = [
+    const defaultTaamid = new Array(
         { user: '@khalid77_', code: '7707', count: 7 },
         { user: '@tt7zm', code: '1999', count: 3 },
         { user: '@miracle1d', code: 'miracle1d', count: 6 },
@@ -146,25 +146,25 @@
         { user: '@m7md4884', code: 'm7md4884', count: 3 },
         { user: '@minq.', code: 'minq.', count: 4 },
         { user: '@0lgx', code: '0lgx', count: 1 }
-    ];
+    );
 
-    const defaultTotal = [
+    const defaultTotal = new Array(
         { user: '@khalid77_', ads: 0, taa: 7, emp: 3, acc: 0, rej: 0 },
         { user: '@tt7zm', ads: 0, taa: 3, emp: 0, acc: 0, rej: 0 },
         { user: '@alooy14', ads: 0, taa: 0, emp: 16, acc: 0, rej: 0 },
         { user: '@minq.', ads: 0, taa: 4, emp: 2, acc: 0, rej: 0 },
         { user: '@l.6ll', ads: 0, taa: 0, emp: 2, acc: 0, rej: 0 },
         { user: '@s8817', ads: 0, taa: 0, emp: 1, acc: 0, rej: 0 }
-    ];
+    );
 
     function init() {
-        const recList = JSON.parse(localStorage.getItem('swat_rec_v3')) || defaultRecruitment;
+        const recList = JSON.parse(localStorage.getItem('swat_rec_v4')) || defaultRecruitment;
         recList.forEach(function(o) { addOfficerRow(o.user, o.emp, o.acc, o.rej); });
 
-        const taaList = JSON.parse(localStorage.getItem('swat_taa_v3')) || defaultTaamid;
+        const taaList = JSON.parse(localStorage.getItem('swat_taa_v4')) || defaultTaamid;
         taaList.forEach(function(t) { addTaamidRow(t.user, t.code, t.count); });
 
-        const totList = JSON.parse(localStorage.getItem('swat_tot_v3')) || defaultTotal;
+        const totList = JSON.parse(localStorage.getItem('swat_tot_v4')) || defaultTotal;
         totList.forEach(function(x) { addTotalRow(x.user, x.ads, x.taa, x.emp, x.acc, x.rej); });
     }
 
