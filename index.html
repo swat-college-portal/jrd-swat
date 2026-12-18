@@ -1,184 +1,156 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام جرد الكلية العسكرية</title>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #1e1f22; color: #f2f3f5; margin: 0; padding: 20px; }
-        .container { max-width: 850px; margin: auto; background: #2b2d31; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
-        h1 { text-align: center; color: #5865f2; margin-bottom: 5px; font-size: 24px; }
-        p.sub { text-align: center; color: #b5bac1; font-size: 14px; margin-bottom: 20px; }
-        .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-        .tab-btn { flex: 1; min-width: 140px; padding: 12px; background: #1e1f22; border: 1px solid #3f4147; color: #b5bac1; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; transition: 0.2s; }
-        .tab-btn.active { background: #5865f2; color: white; border-color: #5865f2; }
-        label { display: block; margin: 15px 0 8px; font-weight: bold; color: #dbdee1; }
-        textarea, input { width: 100%; background: #1e1f22; border: 1px solid #3f4147; color: #fff; border-radius: 8px; padding: 10px; box-sizing: border-box; font-size: 14px; font-family: inherit; }
-        textarea:focus, input:focus { outline: none; border-color: #5865f2; }
-        .row { display: flex; gap: 10px; }
-        .row > div { flex: 1; }
-        .officer-card { background: #1e1f22; border: 1px solid #3f4147; padding: 10px; border-radius: 8px; margin-bottom: 8px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 6px; align-items: center; }
-        .taamid-card { background: #1e1f22; border: 1px solid #3f4147; padding: 10px; border-radius: 8px; margin-bottom: 8px; display: grid; grid-template-columns: 2fr 1.5fr 1fr auto; gap: 6px; align-items: center; }
-        .total-card { background: #1e1f22; border: 1px solid #3f4147; padding: 10px; border-radius: 8px; margin-bottom: 8px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr auto; gap: 5px; align-items: center; }
-        .officer-card input, .taamid-card input, .total-card input { padding: 7px 4px; text-align: center; font-size: 13px; }
-        .name-inp { text-align: right !important; padding-right: 8px !important; }
-        .del-btn { background: #da373c; color: white; border: none; padding: 7px 10px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-        .actions-row { display: flex; gap: 8px; margin-bottom: 15px; }
-        .add-btn { flex: 2; background: #3f4147; color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold; }
-        .reset-btn { flex: 1; background: #8a2b2e; color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold; }
-        button.main-btn { width: 100%; background: #5865f2; color: white; border: none; padding: 14px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-        button.auto-btn { background: #4e5058; margin-bottom: 10px; }
-        button.copy-btn { background: #248046; margin-top: 10px; }
-        .hidden { display: none; }
-        .headers-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 35px; gap: 6px; font-size: 12px; color: #949ba4; margin-bottom: 5px; text-align: center; }
-        .headers-taamid { display: grid; grid-template-columns: 2fr 1.5fr 1fr 35px; gap: 6px; font-size: 12px; color: #949ba4; margin-bottom: 5px; text-align: center; }
-        .headers-total { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr 35px; gap: 5px; font-size: 11px; color: #949ba4; margin-bottom: 5px; text-align: center; }
-        .headers-grid span:first-child, .headers-taamid span:first-child, .headers-total span:first-child { text-align: right; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام جرد الكلية العسكرية</title>
+<style>
+body{font-family:Tahoma,Arial,sans-serif;background:#1e1f22;color:#f2f3f5;margin:0;padding:15px}
+.box{max-width:850px;margin:auto;background:#2b2d31;padding:20px;border-radius:12px}
+h1{text-align:center;color:#5865f2;margin:0 0 15px}
+.tabs{display:flex;gap:8px;margin-bottom:15px}
+.tab{flex:1;padding:12px;background:#1e1f22;border:1px solid #3f4147;color:#b5bac1;border-radius:8px;cursor:pointer;font-weight:bold}
+.tab.active{background:#5865f2;color:#fff}
+label{display:block;margin:12px 0 6px;font-weight:bold}
+textarea,input{width:100%;background:#1e1f22;border:1px solid #3f4147;color:#fff;border-radius:6px;padding:8px;box-sizing:border-box}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.grid-rec{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 35px;gap:5px;margin-bottom:6px}
+.grid-taa{display:grid;grid-template-columns:2fr 1.5fr 1fr 35px;gap:5px;margin-bottom:6px}
+.grid-tot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr 35px;gap:4px;margin-bottom:6px}
+.grid-rec input,.grid-taa input,.grid-tot input{text-align:center;padding:6px 2px}
+.n-inp{text-align:right!important;padding-right:6px!important}
+.del{background:#da373c;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:bold}
+.btn{width:100%;background:#5865f2;color:#fff;border:none;padding:12px;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
+.btn-sub{background:#3f4147;margin-top:4px}
+.btn-red{background:#8a2b2e;margin-top:4px}
+.btn-grn{background:#248046;margin-top:8px}
+.hide{display:none}
+.hdr{font-size:11px;color:#949ba4;text-align:center;margin-bottom:4px}
+</style>
 </head>
 <body>
+<div class="box">
+<h1>⚔️ نظام جرد الكلية العسكرية</h1>
+<div class="tabs">
+<button type="button" class="tab active" id="b-rec">📋 جرد التوظيف</button>
+<button type="button" class="tab" id="b-taa">🎖️ جرد التعميد</button>
+<button type="button" class="tab" id="b-tot">📊 الجرد الكلي</button>
+</div>
+<div id="d-rng" class="row">
+<div><label>من تاريخ:</label><input id="d1" value="11-12"></div>
+<div><label>إلى تاريخ:</label><input id="d2" value="18-12"></div>
+</div>
+<div id="d-sng" class="hide"><label>تاريخ الجرد الكلي:</label><input id="dt" value="18 ديسمبر"></div>
 
-<div class="container">
-    <h1>⚔️ نظام جرد الكلية العسكرية</h1>
-    <p class="sub">اختر نوع الجرد لتوليد النموذج النهائي منسقاً وجاهزاً للنسخ</p>
+<div id="s-rec">
+<label>مسؤولو التوظيف:</label>
+<div class="grid-rec hdr"><span>اليوزر</span><span>توظيف</span><span>قبول</span><span>رفض</span><span></span></div>
+<div id="c-rec"></div>
+<div class="row">
+<button type="button" class="btn btn-sub" id="add-rec">+ إضافة شخص</button>
+<button type="button" class="btn btn-red" id="rst-rec">تصفير</button>
+</div>
+<button type="button" class="btn" id="gen-rec">توليد جرد التوظيف</button>
+</div>
 
-    <div class="tabs">
-        <button type="button" class="tab-btn active" onclick="switchTab('recruitment', this)">📋 جرد التوظيف</button>
-        <button type="button" class="tab-btn" onclick="switchTab('taamid', this)">🎖️ جرد التعميد</button>
-        <button type="button" class="tab-btn" onclick="switchTab('total', this)">📊 الجرد الكلي</button>
-    </div>
+<div id="s-taa" class="hide">
+<label>مسؤولو التعميد:</label>
+<div class="grid-taa hdr"><span>اليوزر</span><span>كود البحث</span><span>التعميد</span><span></span></div>
+<div id="c-taa"></div>
+<div class="row">
+<button type="button" class="btn btn-sub" id="add-taa">+ إضافة شخص</button>
+<button type="button" class="btn btn-red" id="rst-taa">تصفير</button>
+</div>
+<label>حساب تلقائي من رسائل الديسكورد (اختياري):</label>
+<textarea id="chat" rows="3" placeholder="الصق رسائل الديسكورد هنا..."></textarea>
+<button type="button" class="btn btn-sub" id="auto-taa">⚡ حساب الأرقام من النص</button>
+<button type="button" class="btn" id="gen-taa">توليد جرد التعميد</button>
+</div>
 
-    <div id="rangeDates" class="row">
-        <div>
-            <label>من تاريخ:</label>
-            <input type="text" id="dateFrom" value="11-12">
-        </div>
-        <div>
-            <label>إلى تاريخ:</label>
-            <input type="text" id="dateTo" value="18-12">
-        </div>
-    </div>
+<div id="s-tot" class="hide">
+<label>بيانات الجرد الكلي:</label>
+<div class="grid-tot hdr"><span>اليوزر</span><span>إعلان</span><span>تعميد</span><span>توظيف</span><span>قبول</span><span>رفض</span><span></span></div>
+<div id="c-tot"></div>
+<div class="row">
+<button type="button" class="btn btn-sub" id="add-tot">+ إضافة شخص</button>
+<button type="button" class="btn btn-red" id="rst-tot">تصفير</button>
+</div>
+<button type="button" class="btn" id="gen-tot">توليد الجرد الكلي</button>
+</div>
 
-    <div id="singleDate" class="hidden">
-        <label>تاريخ الجرد الكلي (اليوم):</label>
-        <input type="text" id="todayDate" value="18 ديسمبر">
-    </div>
-
-    <div id="recruitmentSection">
-        <label>بيانات مسؤولي التوظيف:</label>
-        <div class="headers-grid">
-            <span>يوزر الشخص (@)</span>
-            <span>التوظيف</span>
-            <span>القبول</span>
-            <span>الرفض</span>
-            <span></span>
-        </div>
-        <div id="officersContainer"></div>
-        <div class="actions-row">
-            <button type="button" class="add-btn" onclick="addOfficerRow('', 0, 0, 0)">+ إضافة مسؤول</button>
-            <button type="button" class="reset-btn" onclick="resetZeros('recruitment')">تصفير الأرقام</button>
-        </div>
-        <button type="button" class="main-btn" onclick="generateRecruitment()">توليد رسالة جرد التوظيف</button>
-    </div>
-
-    <div id="taamidSection" class="hidden">
-        <label>بيانات مسؤولي التعميد:</label>
-        <div class="headers-taamid">
-            <span>يوزر الشخص (@)</span>
-            <span>كود البحث</span>
-            <span>عدد التعميد</span>
-            <span></span>
-        </div>
-        <div id="taamidContainer"></div>
-        <div class="actions-row">
-            <button type="button" class="add-btn" onclick="addTaamidRow('', '', 0)">+ إضافة مسؤول</button>
-            <button type="button" class="reset-btn" onclick="resetZeros('taamid')">تصفير الأرقام</button>
-        </div>
-        <label>حساب تلقائي من رسائل الديسكورد (اختياري):</label>
-        <textarea id="chatText" rows="3" placeholder="الصق رسائل التعميد المنسوخة هنا..."></textarea>
-        <button type="button" class="main-btn auto-btn" onclick="autoCountTaamid()">⚡ تعبئة الأرقام تلقائياً من النص</button>
-        <button type="button" class="main-btn" onclick="generateTaamid()">توليد رسالة جرد التعميد</button>
-    </div>
-
-    <div id="totalSection" class="hidden">
-        <label>بيانات الجرد الكلي الشامل:</label>
-        <div class="headers-total">
-            <span>منشن الشخص</span>
-            <span>إعلانات</span>
-            <span>تعميد</span>
-            <span>توظيف</span>
-            <span>قبول</span>
-            <span>رفض</span>
-            <span></span>
-        </div>
-        <div id="totalContainer"></div>
-        <div class="actions-row">
-            <button type="button" class="add-btn" onclick="addTotalRow('', 0, 0, 0, 0, 0)">+ إضافة شخص</button>
-            <button type="button" class="reset-btn" onclick="resetZeros('total')">تصفير الأرقام</button>
-        </div>
-        <button type="button" class="main-btn" onclick="generateTotal()">توليد رسالة الجرد الكلي</button>
-    </div>
-
-    <label>رسالة الجرد النهائية (جاهزة للنسخ والنشر):</label>
-    <textarea id="resultBox" rows="13" readonly></textarea>
-    <button type="button" class="copy-btn" onclick="copyResult()">نسخ رسالة الجرد</button>
+<label>النتيجة النهائية:</label>
+<textarea id="out" rows="12" readonly></textarea>
+<button type="button" class="btn btn-grn" id="cpy">نسخ رسالة الجرد</button>
 </div>
 
 <script>
-    const defaultRecruitment = new Array(
-        { user: '@l.6ll', emp: 2, acc: 0, rej: 0 },
-        { user: '@s8817', emp: 1, acc: 0, rej: 0 },
-        { user: '@txaxr7', emp: 2, acc: 0, rej: 0 },
-        { user: '@alooy14', emp: 16, acc: 0, rej: 0 },
-        { user: '@minq.', emp: 2, acc: 0, rej: 0 },
-        { user: '@ali20mohammed20', emp: 0, acc: 1, rej: 0 },
-        { user: '@swat.7k', emp: 1, acc: 0, rej: 0 },
-        { user: '@.z_.zy', emp: 2, acc: 0, rej: 0 },
-        { user: '@khalid77_', emp: 3, acc: 0, rej: 0 }
-    );
+const g=id=>document.getElementById(id);
+const mk=(t,c,v)=>{const i=document.createElement('input');i.type=t;i.className=c;i.value=v;return i;};
+const dl=p=>{const b=document.createElement('button');b.type='button';b.className='del';b.textContent='×';b.onclick=()=>p.remove();return b;};
 
-    const defaultTaamid = new Array(
-        { user: '@khalid77_', code: '7707', count: 7 },
-        { user: '@tt7zm', code: '1999', count: 3 },
-        { user: '@miracle1d', code: 'miracle1d', count: 6 },
-        { user: '@mrhpaq', code: 'mrhpaq', count: 3 },
-        { user: '@k.ii6', code: 'k.ii6', count: 1 },
-        { user: '@m7md4884', code: 'm7md4884', count: 3 },
-        { user: '@minq.', code: 'minq.', count: 4 },
-        { user: '@0lgx', code: '0lgx', count: 1 }
-    );
+function rowRec(u,e,a,r){const d=document.createElement('div');d.className='grid-rec';d.append(mk('text','n-inp',u),mk('number','',e),mk('number','',a),mk('number','',r),dl(d));g('c-rec').appendChild(d);}
+function rowTaa(u,c,n){const d=document.createElement('div');d.className='grid-taa';d.append(mk('text','n-inp',u),mk('text','',c),mk('number','',n),dl(d));g('c-taa').appendChild(d);}
+function rowTot(u,ad,ta,em,ac,rj){const d=document.createElement('div');d.className='grid-tot';d.append(mk('text','n-inp',u),mk('number','',ad),mk('number','',ta),mk('number','',em),mk('number','',ac),mk('number','',rj),dl(d));g('c-tot').appendChild(d);}
 
-    const defaultTotal = new Array(
-        { user: '@khalid77_', ads: 0, taa: 7, emp: 3, acc: 0, rej: 0 },
-        { user: '@tt7zm', ads: 0, taa: 3, emp: 0, acc: 0, rej: 0 },
-        { user: '@alooy14', ads: 0, taa: 0, emp: 16, acc: 0, rej: 0 },
-        { user: '@minq.', ads: 0, taa: 4, emp: 2, acc: 0, rej: 0 },
-        { user: '@l.6ll', ads: 0, taa: 0, emp: 2, acc: 0, rej: 0 },
-        { user: '@s8817', ads: 0, taa: 0, emp: 1, acc: 0, rej: 0 }
-    );
+(JSON.parse(localStorage.getItem('r6'))||[['@l.6ll',2,0,0],['@s8817',1,0,0],['@txaxr7',2,0,0],['@alooy14',16,0,0],['@minq.',2,0,0],['@ali20mohammed20',0,1,0],['@swat.7k',1,0,0],['@.z_.zy',2,0,0],['@khalid77_',3,0,0]]).forEach(x=>rowRec(...x));
+(JSON.parse(localStorage.getItem('t6'))||[['@khalid77_','7707',7],['@tt7zm','1999',3],['@miracle1d','miracle1d',6],['@mrhpaq','mrhpaq',3],['@k.ii6','k.ii6',1],['@m7md4884','m7md4884',3],['@minq.','minq.',4],['@0lgx','0lgx',1]]).forEach(x=>rowTaa(...x));
+(JSON.parse(localStorage.getItem('o6'))||[['@khalid77_',0,7,3,0,0],['@tt7zm',0,3,0,0,0],['@alooy14',0,0,16,0,0],['@minq.',0,4,2,0,0],['@l.6ll',0,0,2,0,0],['@s8817',0,0,1,0,0]]).forEach(x=>rowTot(...x));
 
-    function makeInp(type, cls, val, placeholder) {
-        const inp = document.createElement('input');
-        inp.type = type;
-        inp.className = cls;
-        inp.value = val;
-        if (type === 'number') inp.min = '0';
-        if (placeholder) inp.placeholder = placeholder;
-        return inp;
-    }
+const sig="\n\n## صادر بواسطة:\n@⇝ ⚔️⭐️ رئاسة الكلية العسكرية \n@tt7zm \n@mrq7 \n@⇝ ⚔️⭐️ مشرف الكلية العسكرية \n@s8817";
+const head=t=>"﷽\nالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ الله وَبَرَكَاتُهُ\n تـم ولله الحــمد الإنتـهاء مـن  جــــرد الكليه العسكريه "+t+"\n\n";
 
-    function makeDelBtn(parent) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'del-btn';
-        btn.textContent = '×';
-        btn.onclick = function() { parent.remove(); };
-        return btn;
-    }
+function tab(k){
+['rec','taa','tot'].forEach(x=>{g('s-'+x).classList.toggle('hide',x!==k);g('b-'+x).classList.toggle('active',x===k);});
+g('d-rng').classList.toggle('hide',k==='tot');g('d-sng').classList.toggle('hide',k!=='tot');
+}
+g('b-rec').onclick=()=>tab('rec');g('b-taa').onclick=()=>tab('taa');g('b-tot').onclick=()=>tab('tot');
+g('add-rec').onclick=()=>rowRec('',0,0,0);g('add-taa').onclick=()=>rowTaa('','',0);g('add-tot').onclick=()=>rowTot('',0,0,0,0,0);
+const rst=id=>document.querySelectorAll('#'+id+' input[type=number]').forEach(i=>i.value=0);
+g('rst-rec').onclick=()=>rst('c-rec');g('rst-taa').onclick=()=>rst('c-taa');g('rst-tot').onclick=()=>rst('c-tot');
 
-    function addOfficerRow(user, emp, acc, rej) {
-        const div = document.createElement('div');
-        div.className = 'officer-card';
-        div.appendChild(makeInp('text', 'name-inp', user, '@user'));
-        div.appendChild(makeInp('number', 'emp-inp', emp));
-ٍ
+g('gen-rec').onclick=()=>{
+let tot=0,b="",sv=new Array();
+document.querySelectorAll('#c-rec .grid-rec').forEach(r=>{
+const i=r.querySelectorAll('input'),u=i[0].value.trim();if(!u)return;
+const e=+i[1].value||0,a=+i[2].value||0,rj=+i[3].value||0;tot+=e;sv.push([u,e,a,rj]);
+b+="▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n**منشن الشخص:** "+u+"\n**عدد التوظيف:** "+e+"\n**القبول:** "+a+"\n**الرفض:** "+rj+"\n";
+});
+localStorage.setItem('r6',JSON.stringify(sv));
+g('out').value=head(" لتــاريــخ  "+g('d1').value+" الى "+g('d2').value+"   2026 م   .")+b+"▬▬▬▬▬▬▬▬▬▬▬▬▬\n\nمـــجـــمــوع الـــتـــوظــيــف خــلال أسـبـوع : ["+tot+"]"+sig;
+};
+
+g('auto-taa').onclick=()=>{
+const txt=g('chat').value;if(!txt)return;
+document.querySelectorAll('#c-taa .grid-taa').forEach(r=>{
+const i=r.querySelectorAll('input'),k=i[1].value.trim()||i[0].value.replace('@','').trim();
+if(k){const m=txt.match(new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'));i[2].value=m?m.length:0;}
+});
+};
+
+g('gen-taa').onclick=()=>{
+let b="",sv=new Array();
+document.querySelectorAll('#c-taa .grid-taa').forEach(r=>{
+const i=r.querySelectorAll('input'),u=i[0].value.trim();if(!u)return;
+const c=i[1].value.trim(),n=+i[2].value||0;sv.push([u,c,n]);
+b+="▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n**منشن الشخص:** "+u+"\n**عدد التعميد:** "+n+"\n\n";
+});
+localStorage.setItem('t6',JSON.stringify(sv));
+g('out').value=head(" لتــاريــخ  "+g('d1').value+" الى "+g('d2').value+"   2026 م   .")+b+"▬▬▬▬▬▬▬▬▬▬▬▬▬▬"+sig;
+};
+
+g('gen-tot').onclick=()=>{
+let b="",sv=new Array();
+document.querySelectorAll('#c-tot .grid-tot').forEach(r=>{
+const i=r.querySelectorAll('input'),u=i[0].value.trim();if(!u)return;
+const ad=+i[1].value||0,ta=+i[2].value||0,em=+i[3].value||0,ac=+i[4].value||0,rj=+i[5].value||0;sv.push([u,ad,ta,em,ac,rj]);
+b+="▂▂▂▂▂▂▂▂▂▂▂\n1-منشن الشخص: "+u+"\n2-اعلانات التوظيف: "+ad+"\n3– عدد تعميد : "+ta+"\n4- عدد توظيف : "+em+"\n5-قبول: "+ac+"\n6-رفض: "+rj+"\n\n";
+});
+localStorage.setItem('o6',JSON.stringify(sv));
+g('out').value=head("الــيـوم فــي تــاريــخ "+g('dt').value+"  2026 م   .")+b+"▂▂▂▂▂▂▂▂▂▂▂\n\n**صادر بواسطة :**\n@⇝ ⚔️⭐️ رئاسة الكلية العسكرية \n@tt7zm \n@mrq7 \n@⇝ ⚔️⭐️ مشرف الكلية العسكرية \n@s8817";
+};
+
+g('cpy').onclick=()=>{g('out').select();document.execCommand('copy');alert('تم النسخ بنجاح!');};
+</script>
+</body>
+</html>
+ٍٍٍٍٍٍ
