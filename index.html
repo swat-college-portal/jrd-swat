@@ -26,11 +26,13 @@ textarea,input{width:100%;background:#1e1f22;border:1px solid #3f4147;color:#fff
 .btn-grn{background:#248046;margin-top:8px}
 .hide{display:none}
 .hdr{font-size:11px;color:#949ba4;text-align:center;margin-bottom:4px}
+.status{text-align:center;font-size:12px;color:#3ba55c;margin-bottom:10px}
 </style>
 </head>
 <body>
 <div class="box">
 <h1>⚔️ نظام جرد الكلية العسكرية</h1>
+<div class="status" id="sv-msg">✅ الحفظ التلقائي مفعّل لكل مدخلاتك</div>
 <div class="tabs">
 <button type="button" class="tab active" id="b-rec">📋 جرد التوظيف</button>
 <button type="button" class="tab" id="b-taa">🎖️ جرد التعميد</button>
@@ -85,17 +87,41 @@ textarea,input{width:100%;background:#1e1f22;border:1px solid #3f4147;color:#fff
 
 <script>
 const g=id=>document.getElementById(id);
-const mk=(t,c,v)=>{const i=document.createElement('input');i.type=t;i.className=c;i.value=v;return i;};
-const dl=p=>{const b=document.createElement('button');b.type='button';b.className='del';b.textContent='×';b.onclick=()=>p.remove();return b;};
 const fmt=u=>{u=u.trim();return /^\d{15,22}$/.test(u)?'<@'+u+'>':u;};
+
+function saveAll(){
+const rec=new Array();
+document.querySelectorAll('#c-rec .grid-rec').forEach(r=>{const i=r.querySelectorAll('input');rec.push([i[0].value,i[1].value,i[2].value,i[3].value]);});
+const taa=new Array();
+document.querySelectorAll('#c-taa .grid-taa').forEach(r=>{const i=r.querySelectorAll('input');taa.push([i[0].value,i[1].value,i[2].value]);});
+const tot=new Array();
+document.querySelectorAll('#c-tot .grid-tot').forEach(r=>{const i=r.querySelectorAll('input');tot.push([i[0].value,i[1].value,i[2].value,i[3].value,i[4].value,i[5].value]);});
+localStorage.setItem('swat_all_v8',JSON.stringify({d1:g('d1').value,d2:g('d2').value,dt:g('dt').value,rec:rec,taa:taa,tot:tot}));
+g('sv-msg').textContent='💾 تم الحفظ تلقائياً...';
+clearTimeout(window.st);
+window.st=setTimeout(()=>{g('sv-msg').textContent='✅ جميع بياناتك محفوظة تلقائياً';},1000);
+}
+
+const mk=(t,c,v)=>{const i=document.createElement('input');i.type=t;i.className=c;i.value=v;i.oninput=saveAll;return i;};
+const dl=p=>{const b=document.createElement('button');b.type='button';b.className='del';b.textContent='×';b.onclick=()=>{p.remove();saveAll();};return b;};
 
 function rowRec(u,e,a,r){const d=document.createElement('div');d.className='grid-rec';d.append(mk('text','n-inp',u),mk('number','',e),mk('number','',a),mk('number','',r),dl(d));g('c-rec').appendChild(d);}
 function rowTaa(u,c,n){const d=document.createElement('div');d.className='grid-taa';d.append(mk('text','n-inp',u),mk('text','',c),mk('number','',n),dl(d));g('c-taa').appendChild(d);}
 function rowTot(u,ad,ta,em,ac,rj){const d=document.createElement('div');d.className='grid-tot';d.append(mk('text','n-inp',u),mk('number','',ad),mk('number','',ta),mk('number','',em),mk('number','',ac),mk('number','',rj),dl(d));g('c-tot').appendChild(d);}
 
-(JSON.parse(localStorage.getItem('r7'))||[['@l.6ll',2,0,0],['@s8817',1,0,0],['@txaxr7',2,0,0],['@alooy14',16,0,0],['@minq.',2,0,0],['@ali20mohammed20',0,1,0],['@swat.7k',1,0,0],['@.z_.zy',2,0,0],['@khalid77_',3,0,0]]).forEach(x=>rowRec(...x));
-(JSON.parse(localStorage.getItem('t7'))||[['@khalid77_','7707',7],['@tt7zm','1999',3],['@miracle1d','miracle1d',6],['@mrhpaq','mrhpaq',3],['@k.ii6','k.ii6',1],['@m7md4884','m7md4884',3],['@minq.','minq.',4],['@0lgx','0lgx',1]]).forEach(x=>rowTaa(...x));
-(JSON.parse(localStorage.getItem('o7'))||[['@khalid77_',0,7,3,0,0],['@tt7zm',0,3,0,0,0],['@alooy14',0,0,16,0,0],['@minq.',0,4,2,0,0],['@l.6ll',0,0,2,0,0],['@s8817',0,0,1,0,0]]).forEach(x=>rowTot(...x));
+const saved=JSON.parse(localStorage.getItem('swat_all_v8'));
+if(saved){
+g('d1').value=saved.d1||'11-12';g('d2').value=saved.d2||'18-12';g('dt').value=saved.dt||'18 ديسمبر';
+(saved.rec||new Array()).forEach(x=>rowRec(...x));
+(saved.taa||new Array()).forEach(x=>rowTaa(...x));
+(saved.tot||new Array()).forEach(x=>rowTot(...x));
+}else{
+[['@l.6ll',2,0,0],['@s8817',1,0,0],['@txaxr7',2,0,0],['@alooy14',16,0,0],['@minq.',2,0,0],['@ali20mohammed20',0,1,0],['@swat.7k',1,0,0],['@.z_.zy',2,0,0],['@khalid77_',3,0,0]].forEach(x=>rowRec(...x));
+[['@khalid77_','7707',7],['@tt7zm','1999',3],['@miracle1d','miracle1d',6],['@mrhpaq','mrhpaq',3],['@k.ii6','k.ii6',1],['@m7md4884','m7md4884',3],['@minq.','minq.',4],['@0lgx','0lgx',1]].forEach(x=>rowTaa(...x));
+[['@khalid77_',0,7,3,0,0],['@tt7zm',0,3,0,0,0],['@alooy14',0,0,16,0,0],['@minq.',0,4,2,0,0],['@l.6ll',0,0,2,0,0],['@s8817',0,0,1,0,0]].forEach(x=>rowTot(...x));
+}
+
+['d1','d2','dt'].forEach(id=>g(id).oninput=saveAll);
 
 const sig="\n\n## صادر بواسطة:\n@⇝ ⚔️⭐️ رئاسة الكلية العسكرية \n@tt7zm \n@mrq7 \n@⇝ ⚔️⭐️ مشرف الكلية العسكرية \n@s8817";
 const head=t=>"﷽\nالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ الله وَبَرَكَاتُهُ\n تـم ولله الحــمد الإنتـهاء مـن  جــــرد الكليه العسكريه "+t+"\n\n";
@@ -105,18 +131,19 @@ function tab(k){
 g('d-rng').classList.toggle('hide',k==='tot');g('d-sng').classList.toggle('hide',k!=='tot');
 }
 g('b-rec').onclick=()=>tab('rec');g('b-taa').onclick=()=>tab('taa');g('b-tot').onclick=()=>tab('tot');
-g('add-rec').onclick=()=>rowRec('',0,0,0);g('add-taa').onclick=()=>rowTaa('','',0);g('add-tot').onclick=()=>rowTot('',0,0,0,0,0);
-const rst=id=>document.querySelectorAll('#'+id+' input[type=number]').forEach(i=>i.value=0);
+g('add-rec').onclick=()=>{rowRec('',0,0,0);saveAll();};
+g('add-taa').onclick=()=>{rowTaa('','',0);saveAll();};
+g('add-tot').onclick=()=>{rowTot('',0,0,0,0,0);saveAll();};
+const rst=id=>{document.querySelectorAll('#'+id+' input[type=number]').forEach(i=>i.value=0);saveAll();};
 g('rst-rec').onclick=()=>rst('c-rec');g('rst-taa').onclick=()=>rst('c-taa');g('rst-tot').onclick=()=>rst('c-tot');
 
 g('gen-rec').onclick=()=>{
-let tot=0,b="",sv=new Array();
+saveAll();let tot=0,b="";
 document.querySelectorAll('#c-rec .grid-rec').forEach(r=>{
 const i=r.querySelectorAll('input'),raw=i[0].value.trim();if(!raw)return;
-const e=+i[1].value||0,a=+i[2].value||0,rj=+i[3].value||0;tot+=e;sv.push([raw,e,a,rj]);
+const e=+i[1].value||0,a=+i[2].value||0,rj=+i[3].value||0;tot+=e;
 b+="▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n**منشن الشخص:** "+fmt(raw)+"\n**عدد التوظيف:** "+e+"\n**القبول:** "+a+"\n**الرفض:** "+rj+"\n";
 });
-localStorage.setItem('r7',JSON.stringify(sv));
 g('out').value=head(" لتــاريــخ  "+g('d1').value+" الى "+g('d2').value+"   2026 م   .")+b+"▬▬▬▬▬▬▬▬▬▬▬▬▬\n\nمـــجـــمــوع الـــتـــوظــيــف خــلال أسـبـوع : ["+tot+"]"+sig;
 };
 
@@ -126,31 +153,21 @@ document.querySelectorAll('#c-taa .grid-taa').forEach(r=>{
 const i=r.querySelectorAll('input'),k=i[1].value.trim()||i[0].value.replace(/[@<>]/g,'').trim();
 if(k){const m=txt.match(new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'));i[2].value=m?m.length:0;}
 });
+saveAll();
 };
 
 g('gen-taa').onclick=()=>{
-let b="",sv=new Array();
+saveAll();let b="";
 document.querySelectorAll('#c-taa .grid-taa').forEach(r=>{
 const i=r.querySelectorAll('input'),raw=i[0].value.trim();if(!raw)return;
-const c=i[1].value.trim(),n=+i[2].value||0;sv.push([raw,c,n]);
+const n=+i[2].value||0;
 b+="▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n**منشن الشخص:** "+fmt(raw)+"\n**عدد التعميد:** "+n+"\n\n";
 });
-localStorage.setItem('t7',JSON.stringify(sv));
 g('out').value=head(" لتــاريــخ  "+g('d1').value+" الى "+g('d2').value+"   2026 م   .")+b+"▬▬▬▬▬▬▬▬▬▬▬▬▬▬"+sig;
 };
 
 g('gen-tot').onclick=()=>{
-let b="",sv=new Array();
+saveAll();let b="";
 document.querySelectorAll('#c-tot .grid-tot').forEach(r=>{
 const i=r.querySelectorAll('input'),raw=i[0].value.trim();if(!raw)return;
-const ad=+i[1].value||0,ta=+i[2].value||0,em=+i[3].value||0,ac=+i[4].value||0,rj=+i[5].value||0;sv.push([raw,ad,ta,em,ac,rj]);
-b+="▂▂▂▂▂▂▂▂▂▂▂\n1-منشن الشخص: "+fmt(raw)+"\n2-اعلانات التوظيف: "+ad+"\n3– عدد تعميد : "+ta+"\n4- عدد توظيف : "+em+"\n5-قبول: "+ac+"\n6-رفض: "+rj+"\n\n";
-});
-localStorage.setItem('o7',JSON.stringify(sv));
-g('out').value=head("الــيـوم فــي تــاريــخ "+g('dt').value+"  2026 م   .")+b+"▂▂▂▂▂▂▂▂▂▂▂\n\n**صادر بواسطة :**\n@⇝ ⚔️⭐️ رئاسة الكلية العسكرية \n@tt7zm \n@mrq7 \n@⇝ ⚔️⭐️ مشرف الكلية العسكرية \n@s8817";
-};
-
-g('cpy').onclick=()=>{g('out').select();document.execCommand('copy');alert('تم النسخ بنجاح!');};
-</script>
-</body>
-</html>
+const ad=+i[1].value||0,ta=+i[2].value||0,em=+i[3].value||0,ac=+i[4].value||0,rj=+i[5].value||0;
