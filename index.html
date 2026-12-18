@@ -158,17 +158,19 @@
     ];
 
     function init() {
-        const recList = JSON.parse(localStorage.getItem('swat_rec_v2')) || defaultRecruitment;
-        recList.forEach(o => addOfficerRow(o.user, o.emp, o.acc, o.rej));
+        const recList = JSON.parse(localStorage.getItem('swat_rec_v3')) || defaultRecruitment;
+        recList.forEach(function(o) { addOfficerRow(o.user, o.emp, o.acc, o.rej); });
 
-        const taaList = JSON.parse(localStorage.getItem('swat_taa_v2')) || defaultTaamid;
-        taaList.forEach(t => addTaamidRow(t.user, t.code, t.count));
+        const taaList = JSON.parse(localStorage.getItem('swat_taa_v3')) || defaultTaamid;
+        taaList.forEach(function(t) { addTaamidRow(t.user, t.code, t.count); });
 
-        const totList = JSON.parse(localStorage.getItem('swat_tot_v2')) || defaultTotal;
-        totList.forEach(x => addTotalRow(x.user, x.ads, x.taa, x.emp, x.acc, x.rej));
+        const totList = JSON.parse(localStorage.getItem('swat_tot_v3')) || defaultTotal;
+        totList.forEach(function(x) { addTotalRow(x.user, x.ads, x.taa, x.emp, x.acc, x.rej); });
     }
 
     function addOfficerRow(user, emp, acc, rej) {
         const div = document.createElement('div');
         div.className = 'officer-card';
-        div.innerHTML = `<input type="text" class="name-inp" placeholder="@user" value="${user}"><input type="number" class="emp-inp" min="0" value="${emp}"><input type="number" class="acc-inp" min="0" value="${acc}"><input type="number" class="rej-inp" min="0" value="${rej}"><button class="del-btn" onclick="this.parentElement.remove()">×</button>`;
+        div.innerHTML = '<input type="text" class="name-inp" placeholder="@user" value="' + user + '">' +
+                        '<input type="number" class="emp-inp" min="0" value="' + emp + '">' +
+                        '<input type="number" class="acc-inp" min="0" value="' + acc + '">' +
