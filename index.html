@@ -6,34 +6,34 @@
     <title>نظام جرد الكلية العسكرية</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #1e1f22; color: #f2f3f5; margin: 0; padding: 20px; }
-        .container { max-width: 800px; margin: auto; background: #2b2d31; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+        .container { max-width: 850px; margin: auto; background: #2b2d31; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
         h1 { text-align: center; color: #5865f2; margin-bottom: 5px; font-size: 24px; }
         p.sub { text-align: center; color: #b5bac1; font-size: 14px; margin-bottom: 20px; }
-        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
-        .tab-btn { flex: 1; padding: 12px; background: #1e1f22; border: 1px solid #3f4147; color: #b5bac1; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 15px; transition: 0.2s; }
+        .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab-btn { flex: 1; min-width: 140px; padding: 12px; background: #1e1f22; border: 1px solid #3f4147; color: #b5bac1; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; transition: 0.2s; }
         .tab-btn.active { background: #5865f2; color: white; border-color: #5865f2; }
         label { display: block; margin: 15px 0 8px; font-weight: bold; color: #dbdee1; }
         textarea, input { width: 100%; background: #1e1f22; border: 1px solid #3f4147; color: #fff; border-radius: 8px; padding: 10px; box-sizing: border-box; font-size: 14px; font-family: inherit; }
         textarea:focus, input:focus { outline: none; border-color: #5865f2; }
         .row { display: flex; gap: 10px; }
         .row > div { flex: 1; }
-        .officer-card { background: #1e1f22; border: 1px solid #3f4147; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 8px; align-items: center; }
-        .taamid-card { background: #1e1f22; border: 1px solid #3f4147; padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; display: grid; grid-template-columns: 2fr 2fr 1fr auto; gap: 8px; align-items: center; }
-        .officer-card input, .taamid-card input { padding: 8px; text-align: center; }
-        .officer-card input.name-inp, .taamid-card input.name-inp { text-align: right; }
-        .del-btn { background: #da373c; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-        .add-btn { background: #3f4147; color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; width: 100%; margin-bottom: 15px; font-weight: bold; }
-        .add-btn:hover { background: #4e5058; }
-        button.main-btn { width: 100%; background: #5865f2; color: white; border: none; padding: 14px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.2s; }
-        button.main-btn:hover { background: #4752c4; }
+        .officer-card { background: #1e1f22; border: 1px solid #3f4147; padding: 10px; border-radius: 8px; margin-bottom: 8px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 6px; align-items: center; }
+        .taamid-card { background: #1e1f22; border: 1px solid #3f4147; padding: 10px; border-radius: 8px; margin-bottom: 8px; display: grid; grid-template-columns: 2fr 1.5fr 1fr auto; gap: 6px; align-items: center; }
+        .total-card { background: #1e1f22; border: 1px solid #3f4147; padding: 10px; border-radius: 8px; margin-bottom: 8px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr auto; gap: 5px; align-items: center; }
+        .officer-card input, .taamid-card input, .total-card input { padding: 7px 4px; text-align: center; font-size: 13px; }
+        .name-inp { text-align: right !important; padding-right: 8px !important; }
+        .del-btn { background: #da373c; color: white; border: none; padding: 7px 10px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .actions-row { display: flex; gap: 8px; margin-bottom: 15px; }
+        .add-btn { flex: 2; background: #3f4147; color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .reset-btn { flex: 1; background: #8a2b2e; color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        button.main-btn { width: 100%; background: #5865f2; color: white; border: none; padding: 14px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
         button.auto-btn { background: #4e5058; margin-bottom: 10px; }
-        button.auto-btn:hover { background: #5c5e66; }
         button.copy-btn { background: #248046; margin-top: 10px; }
-        button.copy-btn:hover { background: #1a6334; }
         .hidden { display: none; }
-        .headers-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 40px; gap: 8px; font-size: 12px; color: #949ba4; margin-bottom: 5px; text-align: center; }
-        .headers-taamid { display: grid; grid-template-columns: 2fr 2fr 1fr 40px; gap: 8px; font-size: 12px; color: #949ba4; margin-bottom: 5px; text-align: center; }
-        .headers-grid span:first-child, .headers-taamid span:first-child { text-align: right; }
+        .headers-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 35px; gap: 6px; font-size: 12px; color: #949ba4; margin-bottom: 5px; text-align: center; }
+        .headers-taamid { display: grid; grid-template-columns: 2fr 1.5fr 1fr 35px; gap: 6px; font-size: 12px; color: #949ba4; margin-bottom: 5px; text-align: center; }
+        .headers-total { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr 35px; gap: 5px; font-size: 11px; color: #949ba4; margin-bottom: 5px; text-align: center; }
+        .headers-grid span:first-child, .headers-taamid span:first-child, .headers-total span:first-child { text-align: right; }
     </style>
 </head>
 <body>
@@ -43,11 +43,12 @@
     <p class="sub">اختر نوع الجرد لتوليد النموذج النهائي منسقاً وجاهزاً للنسخ</p>
 
     <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('recruitment', this)">📋 جرد التوظيف والقبول</button>
+        <button class="tab-btn active" onclick="switchTab('recruitment', this)">📋 جرد التوظيف</button>
         <button class="tab-btn" onclick="switchTab('taamid', this)">🎖️ جرد التعميد</button>
+        <button class="tab-btn" onclick="switchTab('total', this)">📊 الجرد الكلي</button>
     </div>
 
-    <div class="row">
+    <div id="rangeDates" class="row">
         <div>
             <label>من تاريخ:</label>
             <input type="text" id="dateFrom" value="11-12">
@@ -58,9 +59,13 @@
         </div>
     </div>
 
-    <!-- قسم جرد التوظيف -->
+    <div id="singleDate" class="hidden">
+        <label>تاريخ الجرد الكلي (اليوم):</label>
+        <input type="text" id="todayDate" value="18 ديسمبر">
+    </div>
+
     <div id="recruitmentSection">
-        <label>بيانات مسؤولي التوظيف (تحفظ تلقائياً):</label>
+        <label>بيانات مسؤولي التوظيف:</label>
         <div class="headers-grid">
             <span>يوزر الشخص (@)</span>
             <span>التوظيف</span>
@@ -69,27 +74,49 @@
             <span></span>
         </div>
         <div id="officersContainer"></div>
-        <button class="add-btn" onclick="addOfficerRow('', 0, 0, 0)">+ إضافة مسؤول توظيف</button>
+        <div class="actions-row">
+            <button class="add-btn" onclick="addOfficerRow('', 0, 0, 0)">+ إضافة مسؤول</button>
+            <button class="reset-btn" onclick="resetZeros('recruitment')">تصفير الأرقام</button>
+        </div>
         <button class="main-btn" onclick="generateRecruitment()">توليد رسالة جرد التوظيف</button>
     </div>
 
-    <!-- قسم جرد التعميد -->
     <div id="taamidSection" class="hidden">
-        <label>بيانات مسؤولي التعميد (أدخل الأرقام يدوياً أو احسبها من النص بالأسفل):</label>
+        <label>بيانات مسؤولي التعميد:</label>
         <div class="headers-taamid">
             <span>يوزر الشخص (@)</span>
-            <span>كود البحث (اختياري)</span>
+            <span>كود البحث</span>
             <span>عدد التعميد</span>
             <span></span>
         </div>
         <div id="taamidContainer"></div>
-        <button class="add-btn" onclick="addTaamidRow('', '', 0)">+ إضافة مسؤول تعميد</button>
-
+        <div class="actions-row">
+            <button class="add-btn" onclick="addTaamidRow('', '', 0)">+ إضافة مسؤول</button>
+            <button class="reset-btn" onclick="resetZeros('taamid')">تصفير الأرقام</button>
+        </div>
         <label>حساب تلقائي من رسائل الديسكورد (اختياري):</label>
-        <textarea id="chatText" rows="4" placeholder="إذا نسخت رسائل التعميد من الديسكورد الصقها هنا واضغط الزر الرمادي لتعبئة الأرقام تلقائياً..."></textarea>
-        <button class="main-btn auto-btn" onclick="autoCountTaamid()">⚡ تعبئة الأرقام تلقائياً من النص المنسوخ</button>
-
+        <textarea id="chatText" rows="3" placeholder="الصق رسائل التعميد المنسوخة هنا..."></textarea>
+        <button class="main-btn auto-btn" onclick="autoCountTaamid()">⚡ تعبئة الأرقام تلقائياً من النص</button>
         <button class="main-btn" onclick="generateTaamid()">توليد رسالة جرد التعميد</button>
+    </div>
+
+    <div id="totalSection" class="hidden">
+        <label>بيانات الجرد الكلي الشامل:</label>
+        <div class="headers-total">
+            <span>منشن الشخص</span>
+            <span>إعلانات</span>
+            <span>تعميد</span>
+            <span>توظيف</span>
+            <span>قبول</span>
+            <span>رفض</span>
+            <span></span>
+        </div>
+        <div id="totalContainer"></div>
+        <div class="actions-row">
+            <button class="add-btn" onclick="addTotalRow('', 0, 0, 0, 0, 0)">+ إضافة شخص</button>
+            <button class="reset-btn" onclick="resetZeros('total')">تصفير الأرقام</button>
+        </div>
+        <button class="main-btn" onclick="generateTotal()">توليد رسالة الجرد الكلي</button>
     </div>
 
     <label>رسالة الجرد النهائية (جاهزة للنسخ والنشر):</label>
@@ -121,67 +148,27 @@
         { user: '@0lgx', code: '0lgx', count: 1 }
     ];
 
+    const defaultTotal = [
+        { user: '@khalid77_', ads: 0, taa: 7, emp: 3, acc: 0, rej: 0 },
+        { user: '@tt7zm', ads: 0, taa: 3, emp: 0, acc: 0, rej: 0 },
+        { user: '@alooy14', ads: 0, taa: 0, emp: 16, acc: 0, rej: 0 },
+        { user: '@minq.', ads: 0, taa: 4, emp: 2, acc: 0, rej: 0 },
+        { user: '@l.6ll', ads: 0, taa: 0, emp: 2, acc: 0, rej: 0 },
+        { user: '@s8817', ads: 0, taa: 0, emp: 1, acc: 0, rej: 0 }
+    ];
+
     function init() {
-        const savedRec = localStorage.getItem('swat_recruitment_officers');
-        const recList = savedRec ? JSON.parse(savedRec) : defaultRecruitment;
+        const recList = JSON.parse(localStorage.getItem('swat_rec_v2')) || defaultRecruitment;
         recList.forEach(o => addOfficerRow(o.user, o.emp, o.acc, o.rej));
 
-        const savedTaa = localStorage.getItem('swat_taamid_officers');
-        const taaList = savedTaa ? JSON.parse(savedTaa) : defaultTaamid;
+        const taaList = JSON.parse(localStorage.getItem('swat_taa_v2')) || defaultTaamid;
         taaList.forEach(t => addTaamidRow(t.user, t.code, t.count));
+
+        const totList = JSON.parse(localStorage.getItem('swat_tot_v2')) || defaultTotal;
+        totList.forEach(x => addTotalRow(x.user, x.ads, x.taa, x.emp, x.acc, x.rej));
     }
 
     function addOfficerRow(user, emp, acc, rej) {
-        const container = document.getElementById('officersContainer');
         const div = document.createElement('div');
         div.className = 'officer-card';
-        div.innerHTML = `
-            <input type="text" class="name-inp" placeholder="@username" value="${user}">
-            <input type="number" class="emp-inp" min="0" value="${emp}">
-            <input type="number" class="acc-inp" min="0" value="${acc}">
-            <input type="number" class="rej-inp" min="0" value="${rej}">
-            <button class="del-btn" onclick="this.parentElement.remove()">×</button>
-        `;
-        container.appendChild(div);
-    }
-
-    function addTaamidRow(user, code, count) {
-        const container = document.getElementById('taamidContainer');
-        const div = document.createElement('div');
-        div.className = 'taamid-card';
-        div.innerHTML = `
-            <input type="text" class="name-inp" placeholder="@username" value="${user}">
-            <input type="text" class="code-inp" placeholder="كود أو اسم البحث" value="${code}">
-            <input type="number" class="cnt-inp" min="0" value="${count}">
-            <button class="del-btn" onclick="this.parentElement.remove()">×</button>
-        `;
-        container.appendChild(div);
-    }
-
-    function switchTab(tab, btn) {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('recruitmentSection').classList.toggle('hidden', tab !== 'recruitment');
-        document.getElementById('taamidSection').classList.toggle('hidden', tab !== 'taamid');
-    }
-
-    function generateRecruitment() {
-        const dateFrom = document.getElementById('dateFrom').value.trim();
-        const dateTo = document.getElementById('dateTo').value.trim();
-        const cards = document.querySelectorAll('.officer-card');
-        
-        let totalEmp = 0;
-        let bodyText = "";
-        let toSave = [];
-
-        cards.forEach(card => {
-            const user = card.querySelector('.name-inp').value.trim();
-            if (!user) return;
-            const emp = parseInt(card.querySelector('.emp-inp').value) || 0;
-            const acc = parseInt(card.querySelector('.acc-inp').value) || 0;
-            const rej = parseInt(card.querySelector('.rej-inp').value) || 0;
-
-            totalEmp += emp;
-            toSave.push({ user, emp, acc, rej });
-
-            bodyText += `▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n**منشن الشخص:** ${user}\n**عدد التوظيف:** ${emp}\n**القبول:** ${acc}\n**الرفض:** ${rej}\n`;
+        div.innerHTML = `<input type="text" class="name-inp" placeholder="@user" value="${user}"><input type="number" class="emp-inp" min="0" value="${emp}"><input type="number" class="acc-inp" min="0" value="${acc}"><input type="number" class="rej-inp" min="0" value="${rej}"><button class="del-btn" onclick="this.parentElement.remove()">×</button>`;
