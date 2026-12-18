@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة جرد الكلية العسكرية</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #1e1f22; color: #f2f3f5; margin: 0; padding: 20px; }
+        .container { max-width: 750px; margin: auto; background: #2b2d31; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+        h1 { text-align: center; color: #5865f2; margin-bottom: 5px; font-size: 24px; }
+        p.sub { text-align: center; color: #b5bac1; font-size: 14px; margin-bottom: 20px; }
+        label { display: block; margin: 15px 0 8px; font-weight: bold; color: #dbdee1; }
+        textarea, input { width: 100%; background: #1e1f22; border: 1px solid #3f4147; color: #fff; border-radius: 8px; padding: 12px; box-sizing: border-box; font-size: 14px; font-family: inherit; }
+        textarea:focus, input:focus { outline: none; border-color: #5865f2; }
+        .row { display: flex; gap: 10px; }
+        .row > div { flex: 1; }
+        button { width: 100%; background: #5865f2; color: white; border: none; padding: 14px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 15px; transition: 0.2s; }
+        button:hover { background: #4752c4; }
+        button.copy-btn { background: #248046; margin-top: 10px; }
+        button.copy-btn:hover { background: #1a6334; }
+        .note { font-size: 12px; color: #949ba4; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⚔️ نظام جرد الكلية العسكرية</h1>
+    <p class="sub">انسخ رسائل التعميد من الديسكورد والصقها هنا لحساب الجرد فوراً</p>
+
+    <div class="row">
+        <div>
+            <label>من تاريخ:</label>
+            <input type="text" id="dateFrom" value="11-12">
+        </div>
+        <div>
+            <label>إلى تاريخ:</label>
+            <input type="text" id="dateTo" value="18-12">
+        </div>
+    </div>
+
+    <label>قائمة المسؤولين (اسم أو كود كل شخص في سطر مستقل):</label>
+    <textarea id="officersList" rows="5">I-19 Khalid -7707
+I-25 tt7zm -1999
+I-85 ZYAD 4448
+I-0 AKAI -883</textarea>
+    <div class="note">* اكتب الاسم أو الرقم المميز لكل شخص في سطر جديد ليتم البحث عنه تلقائياً.</div>
+
+    <label>الصق رسائل التعميد المنسوخة من الديسكورد هنا:</label>
+    <textarea id="chatText" rows="7" placeholder="حدد الرسائل في روم التعميد بالديسكورد، انسخها (Ctrl+C)، ثم الصقها هنا (Ctrl+V)..."></textarea>
+
+    <button onclick="calculateInventory()">احسب الجرد الآن</button>
+
+    <label>رسالة الجرد النهائية (جاهزة للنسخ):</label>
+    <textarea id="resultBox" rows="9" readonly></textarea>
+    <button class="copy-btn" onclick="copyResult()">نسخ رسالة الجرد</button>
+</div>
+
+<script>
+    function calculateInventory() {
+        const text = document.getElementById('chatText').value;
+        const officersRaw = document.getElementById('officersList').value.split('\n');
+        const dateFrom = document.getElementById('dateFrom').value.trim();
+        const dateTo = document.getElementById('dateTo').value.trim();
+
+        let total = 0;
+        let details = "";
+
+        officersRaw.forEach(line => {
+            const name = line.trim();
+            if (!name) return;
+
+            const idMatch = name.match(/\d{3,6}/);
+            const searchKey = idMatch ? idMatch[0] : name;
+
+            const regex = new RegExp(searchKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+            const matches = text.match(regex);
+            const count = matches ? matches.length : 0;
+
+            total += count;
+            details += `منشن الشخص : @${name}\nعدد التعميد : ${count}\n───────────────\n`;
+        });
+
+        const finalReport = `بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ\n\nتم ولله الحمد الإنتهاء من جرد الكليه العسكريه لتاريخ ${dateFrom} الى ${dateTo} 2026 م .\n\n${details}المجموع الكلي للتعميدات : ${total}`;
+
+        document.getElementById('resultBox').value = finalReport;
+    }
+
+    function copyResult() {
+        const res = document.getElementById('resultBox');
+        if (!res.value) return;
+        res.select();
+        document.execCommand('copy');
+        alert('تم نسخ رسالة الجرد بنجاح! الصقها الآن في الديسكورد.');
+    }
+</script>
+
+</body>
+</html>
