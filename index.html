@@ -14,7 +14,7 @@ h1{text-align:center;color:#5865f2;margin:0 0 10px}
 .tab.active{background:#5865f2;color:#fff}
 label{display:block;margin:12px 0 6px;font-weight:bold}
 textarea,input{width:100%;background:#1e1f22;border:1px solid #3f4147;color:#fff;border-radius:6px;padding:8px;box-sizing:border-box}
-.row{display:flex;gap:10px}.row>div{flex:1}
+.row{display:flex;gap:10px}.row div{flex:1}
 .g4{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 35px;gap:5px;margin-bottom:6px}
 .g3{display:grid;grid-template-columns:2fr 1.5fr 1fr 35px;gap:5px;margin-bottom:6px}
 .g6{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr 35px;gap:4px;margin-bottom:6px}
@@ -70,13 +70,13 @@ textarea,input{width:100%;background:#1e1f22;border:1px solid #3f4147;color:#fff
 </div>
 <script>
 function g(i){return document.getElementById(i);}
-function fmt(u){u=u.trim();return(u.length>=15&&u.length<=22&&!isNaN(u))?'<@'+u+'>':u;}
+function fmt(u){u=u.trim();if(u.length>14&&!isNaN(u)){return String.fromCharCode(60)+'@'+u+String.fromCharCode(62);}return u;}
 function sv(){
 var r=new Array(),t=new Array(),o=new Array();
 document.querySelectorAll('#c-rec .g4').forEach(function(x){var i=x.querySelectorAll('input');r.push(new Array(i.item(0).value,i.item(1).value,i.item(2).value,i.item(3).value));});
 document.querySelectorAll('#c-taa .g3').forEach(function(x){var i=x.querySelectorAll('input');t.push(new Array(i.item(0).value,i.item(1).value,i.item(2).value));});
 document.querySelectorAll('#c-tot .g6').forEach(function(x){var i=x.querySelectorAll('input');o.push(new Array(i.item(0).value,i.item(1).value,i.item(2).value,i.item(3).value,i.item(4).value,i.item(5).value));});
-localStorage.setItem('swat_v10',JSON.stringify({d1:g('d1').value,d2:g('d2').value,dt:g('dt').value,r:r,t:t,o:o}));
+localStorage.setItem('swat_v11',JSON.stringify({d1:g('d1').value,d2:g('d2').value,dt:g('dt').value,r:r,t:t,o:o}));
 g('msg').textContent='💾 تم الحفظ تلقائياً...';clearTimeout(window.tm);
 window.tm=setTimeout(function(){g('msg').textContent='✅ جميع بياناتك محفوظة تلقائياً حتى لو أغلقت الموقع';},1000);
 }
@@ -85,7 +85,7 @@ function dl(p){var b=document.createElement('button');b.type='button';b.classNam
 function rr(u,e,a,r){var d=document.createElement('div');d.className='g4';d.append(mk('text','ni',u),mk('number','',e),mk('number','',a),mk('number','',r),dl(d));g('c-rec').appendChild(d);}
 function rt(u,c,n){var d=document.createElement('div');d.className='g3';d.append(mk('text','ni',u),mk('text','',c),mk('number','',n),dl(d));g('c-taa').appendChild(d);}
 function ro(u,ad,ta,em,ac,rj){var d=document.createElement('div');d.className='g6';d.append(mk('text','ni',u),mk('number','',ad),mk('number','',ta),mk('number','',em),mk('number','',ac),mk('number','',rj),dl(d));g('c-tot').appendChild(d);}
-var s=JSON.parse(localStorage.getItem('swat_v10'));
+var s=JSON.parse(localStorage.getItem('swat_v11'));
 if(s){
 g('d1').value=s.d1||'11-12';g('d2').value=s.d2||'18-12';g('dt').value=s.dt||'18 ديسمبر';
 if(s.r)s.r.forEach(function(x){rr(x.at(0),x.at(1),x.at(2),x.at(3));});
@@ -108,6 +108,6 @@ g('b-rec').onclick=function(){tab('rec');};g('b-taa').onclick=function(){tab('ta
 g('ar').onclick=function(){rr('',0,0,0);sv();};g('at').onclick=function(){rt('','',0);sv();};g('ao').onclick=function(){ro('',0,0,0,0,0);sv();};
 function rs(id){document.querySelectorAll('#'+id+' input').forEach(function(i){if(i.type==='number')i.value=0;});sv();}
 g('rr').onclick=function(){rs('c-rec');};g('rt').onclick=function(){rs('c-taa');};g('ro').onclick=function(){rs('c-tot');};
-g('gr').onclick=function(){sv();var tot=0,b="";document.querySelectorAll('#c-rec .g4').forEach(function(r){var i=r.querySelectorAll('input'),u=i.item(0).value.trim();if(!u)return;var e=+i.item(1).value||0,a=+i.item(2).value||0,rj=+i.item(3).value||0;tot+=e;b+="▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n**منشن الشخص:** "+fmt(u)+"\n**عدد التوظيف:** "+e+"\n**القبول:** "+a+"\n**الرفض:** "+rj+"\n";});g('out').value=hd(" لتــاريــخ  "+g('d1').value+" الى "+g('d2').value+"   2026 م   .")+b+"▬▬▬▬▬▬▬▬▬▬▬▬▬\n\nمـــجـــمــوع الـــتـــوظــيــف خــلال أسـبـوع : ["+tot+"]"+sig;};
-g('au').onclick=function(){var txt=g('chat').value;if(!txt)return;document.querySelectorAll('#c-taa .g3').forEach(function(r){var i=r.querySelectorAll('input'),k=i.item(1).value.trim()||i.item(0).value.replace(/[@<>]/g,'').trim();if(k){var cnt=txt.toLowerCase().split(k.toLowerCase()).length-1;i.item(2).value=cnt>0?cnt:0;}});sv();};
+g('gr').onclick=function(){sv();var tot=0,b="";document.querySelectorAll('#c-rec .g4').forEach(function(r){var i=r.querySelectorAll('input'),u=i.item(0).value.trim();if(!u)return;var e=+i.item(1).value||0,a=+i.item(2).value||0,rj=+i.item(3).value||0;tot+=e;b+="▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n**منشن الشخص:** "+fmt(u)+"\n**عدد التوظيف:** "+e+"\n**القبول:** "+a+"\n**الرفض:** "+rj+"\n";});g('out').value=hd(" لتــاريــخ  "+g('d1').value+" الى "+g('d2').value+"   2026 م   .")+b+"▬▬▬▬▬▬▬▬▬▬▬▬▬\n\nمـــجـــمــوع الـــتـــوظــيــف خــلال أسـبـوع : "+String.fromCharCode(91)+tot+String.fromCharCode(93)+sig;};
+g('au').onclick=function(){var txt=g('chat').value;if(!txt)return;document.querySelectorAll('#c-taa .g3').forEach(function(r){var i=r.querySelectorAll('input'),k=i.item(1).value.trim()||i.item(0).value.replace('@','').trim();if(k){var cnt=txt.toLowerCase().split(k.toLowerCase()).length-1;i.item(2).value=cnt>0?cnt:0;}});sv();};
 g('gt').onclick=function(){sv();var b="";document.querySelectorAll('#c-taa .g3').forEach(function(r){var i=r.querySelectorAll('input'),u=i.item(0).value.trim();if(!u)return;var n=+i.item(2).value||0;b+="▬▬▬▬▬▬▬▬▬▬▬▬▬▬\n**منشن الشخص:** "+fmt(u)+"\n**عدد التعميد:** "+n+"\n\n";});g('out').value=hd(" لتــاريــخ  "+g('d1').value+" الى "+g('d2').value+"   2026 م   .")+b+"▬▬▬▬▬▬▬▬▬▬▬▬▬▬"+sig;};
